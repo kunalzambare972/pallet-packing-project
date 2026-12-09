@@ -140,7 +140,6 @@
     }
     set(0);
   }
-  cycler($('.pills'), 2800, false);
 
   /* ---------- Visualiser steps: a carousel with time to read each one ---------- */
   (function () {

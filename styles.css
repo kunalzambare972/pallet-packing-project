@@ -569,3 +569,7 @@ button.pill { width: 100%; font: inherit; font-weight: 400; background: transpar
 .steps-toggle { display: block; margin: 16px 0 0 auto; font: inherit; font-size: .9rem; font-weight: 400; color: var(--paper); background: transparent; border: 1.5px solid rgba(244, 244, 244, .7); border-radius: 999px; padding: 6px 20px; min-width: 6.5em; cursor: pointer; transition: background .2s; }
 .steps-toggle:hover { background: rgba(255, 255, 255, .12); }
 .step-stage { margin-top: 12px; }
+
+/* introduction: the three pills are links into the page */
+.pills a.pill { text-decoration: none; transition: background .3s, color .3s, transform .2s, border-color .3s; }
+.pills a.pill:hover, .pills a.pill:focus-visible { background: linear-gradient(90deg, var(--sky-a), var(--sky-b)); border-color: transparent; transform: translateY(-2px); }
