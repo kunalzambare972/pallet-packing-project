@@ -25,7 +25,7 @@
         b.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       });
     }
-    var initial = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var initial = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     apply(initial);
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
