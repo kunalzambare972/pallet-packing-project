@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destination-aware 3D packing on pallets · IEOR, IIT Bombay</title>
+  <meta name="description" content="A research project at IIT Bombay on load planning for air cargo freighters: which cargo flies, how it is packed onto pallets and where each pallet stands. Includes a 3D visualiser demo.">
+  <meta name="theme-color" content="#d0d8de">
+  <meta property="og:title" content="Destination-aware 3D packing on pallets">
+  <meta property="og:description" content="Load planning for air cargo freighters, with a 3D Unity visualiser. IEOR, IIT Bombay, supported by the FedEx ALFA Centre.">
+  <meta property="og:image" content="assets/img/ui-cutaway.jpg">
+
+  <!-- Theme font of the deck: Open Sauce One (SIL OFL), loaded from the fontsource CDN. -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sauce-one@5/300.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sauce-one@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sauce-one@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sauce-one@5/900.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <nav class="stickynav" aria-label="Page">
+    <a class="brand" href="#top">IEOR · IIT Bombay</a>
+    <div class="links">
+      <a href="#demo">Demo</a><a href="#intro">Introduction</a><a href="#problem">Goal</a><a href="#results">Results</a><a href="#visualiser">Visualiser</a><a href="#team">Team</a>
+    </div>
+  </nav>
+
+  <!-- ============================ Hero ============================ -->
+  <header class="section light hero" id="top">
+    <div class="wrap">
+      <div class="topbar enter" style="--d:0ms">
+        <p class="org">IEOR · IIT Bombay</p>
+        <nav aria-label="Sections">
+          <a href="#demo">Demo</a>
+          <a href="#intro">Introduction</a>
+          <a href="#problem">Goal</a>
+          <a href="#results">Results</a>
+          <a href="#team">Team</a>
+        </nav>
+        <div class="alfa" aria-label="Partners">
+          <img src="assets/logos/versatai.png" alt="Versat AI" height="44">
+          <img src="assets/logos/iitb.png" alt="IIT Bombay" height="44">
+          <img src="assets/logos/ieor.png" alt="IEOR, IIT Bombay" height="44">
+          <img src="assets/logos/fedex-alfa.png" alt="IIT Bombay FedEx ALFA, Center for Advanced Logistics and Focused Analytics" height="44">
+        </div>
+      </div>
+
+      <div class="hero-body">
+        <h1 class="enter" style="--d:120ms">Learning Based Solutions for Destination-aware 3D Packing on Pallets with Arbitrary Objects in FedEx</h1>
+        <p class="lede enter" style="--d:240ms">Load planning for air cargo freighters: which cargo flies, how it is packed onto pallets and where each pallet stands.</p>
+        <div class="hero-actions enter" style="--d:340ms">
+          <a class="btn" href="#demo">Watch the demo</a>
+          <a class="btn ghost" href="#results">See the results</a>
+        </div>
+      </div>
+
+      <div class="hero-foot enter" style="--d:440ms">
+        <p>Rahul Kumar Gop · Kunal Zambare<br>Supervisor: Balamurugan Palaniappan<br>Supported by the IIT Bombay FedEx ALFA Centre</p>
+        <p class="stage">Air cargo load planning<br>IEOR, IIT Bombay</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <!-- ============================ Demo ============================ -->
+  <section class="section dark" id="demo" aria-labelledby="demo-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="demo-h">Air Cargo Visualizer</h2>
+        <p>A 3D Unity view of a finished load plan: every pallet, every box, and the checks that make it flyable.</p>
+      </div>
+
+      <div class="frame video-frame">
+        <div class="video-box">
+          <!-- Demo video: put the file at assets/demo.mp4 (H.264). The poster shows until it plays. -->
+          <video id="demo-video" controls preload="metadata" playsinline poster="assets/img/ui-cutaway.jpg">
+            <source src="assets/demo.mp4" type="video/mp4">
+          </video>
+          <button class="play" id="play" type="button" aria-label="Play the demo video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          <div class="video-note" id="video-note" hidden>
+            <p>The demo video will play here.</p>
+          </div>
+        </div>
+      </div>
+
+      <ol class="steps" aria-label="The four steps in the visualiser">
+        <li><button type="button" class="pill on"><b>01</b> Create Instance</button></li>
+        <li><button type="button" class="pill"><b>02</b> Configure</button></li>
+        <li><button type="button" class="pill"><b>03</b> Plan</button></li>
+        <li><button type="button" class="pill"><b>04</b> Visualise</button></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================ Introduction ============================ -->
+  <section class="section light" id="intro" aria-labelledby="intro-h">
+    <div class="wrap split">
+      <div class="col">
+        <h2 id="intro-h">Introduction</h2>
+        <p class="lead">For one freighter, one route and hundreds of items, the planner decides:</p>
+        <ol class="pills">
+          <li><button type="button" class="pill on"><b>1</b> Which pallet each item goes on</button></li>
+          <li><button type="button" class="pill"><b>2</b> Where it sits on that pallet</button></li>
+          <li><button type="button" class="pill"><b>3</b> Which deck position each pallet takes</button></li>
+        </ol>
+        <p class="lead"><strong>Pack first, load later</strong> fails: the curved ceiling, the single door and the centre-of-gravity balance couple the decisions.</p>
+        <ul class="facts" aria-label="Scale of one planning task">
+          <li><b data-count="5">5</b> freighter types</li>
+          <li><b data-count="6">6</b> pallet types</li>
+          <li><b data-count="830" data-prefix="≈">≈830</b> items per instance</li>
+          <li><b data-count="2" data-prefix="≈">≈2</b> stops</li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="frame photo-frame">
+          <img src="assets/img/curved-ceiling.jpg" alt="Inside a freighter hold: boxes stack taller in the centre than at the curved wall" width="1151" height="669" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Why it is hard ============================ -->
+  <section class="section dark" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="head center">
+        <h2 id="why-h">Why “pack first, load later” fails</h2>
+      </div>
+      <div class="frame trio">
+        <article>
+          <h3><span class="dot" aria-hidden="true"></span>Curved ceiling</h3>
+          <svg viewBox="0 0 300 140" role="img" aria-label="Two pallets of different height under a curved fuselage">
+            <path d="M16 128 V96 Q16 24 150 24 Q284 24 284 96 V128 Z" fill="none" stroke="#f4f4f4" stroke-width="2.5"/>
+            <rect class="gA" x="34" y="92" width="62" height="36" fill="#9cc0e6"/>
+            <rect class="gB" x="104" y="46" width="76" height="82" fill="#4f86c6"/>
+            <line x1="6" y1="128" x2="294" y2="128" stroke="#f4f4f4" stroke-width="2.5"/>
+          </svg>
+          <p>Allowed build height depends on where the pallet stands under the curved fuselage.</p>
+        </article>
+        <article>
+          <h3><span class="dot" aria-hidden="true"></span>Single door</h3>
+          <svg viewBox="0 0 300 140" role="img" aria-label="Two stop-B pallets in front of a stop-A pallet">
+            <rect x="12" y="34" width="276" height="72" fill="none" stroke="#f4f4f4" stroke-width="2.5"/>
+            <g class="dB1"><rect x="26" y="46" width="72" height="48" fill="#9cc0e6"/><text x="62" y="78" text-anchor="middle" font-size="26" font-weight="900" fill="#434343">B</text></g>
+            <g class="dB2"><rect x="114" y="46" width="72" height="48" fill="#9cc0e6"/><text x="150" y="78" text-anchor="middle" font-size="26" font-weight="900" fill="#434343">B</text></g>
+            <g class="dA"><rect x="202" y="46" width="72" height="48" fill="#4f86c6"/><text x="238" y="78" text-anchor="middle" font-size="26" font-weight="900" fill="#f4f4f4">A</text></g>
+            <rect class="dBar" x="202" y="110" width="72" height="6" fill="#f5a623"/>
+          </svg>
+          <p>A stop-A pallet behind stop-B pallets forces needless offloads at stop A.</p>
+        </article>
+        <article>
+          <h3><span class="dot" aria-hidden="true"></span>Balance limits</h3>
+          <svg viewBox="0 0 300 140" role="img" aria-label="A loaded pallet and its centre of gravity marker">
+            <path class="wedge" d="M60 124 L150 34 H196 V124 Z" fill="#6f93bd"/>
+            <circle class="cog" cx="170" cy="84" r="5" fill="#d6e6f7"/>
+            <circle class="limit" cx="236" cy="62" r="6" fill="#f5a623"/>
+            <line x1="40" y1="124" x2="262" y2="124" stroke="#f4f4f4" stroke-width="2.5"/>
+          </svg>
+          <p>Once placed, items on a pallet cannot be taken back, and the centre of gravity must stay in the certified range.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Problem and objectives ============================ -->
+  <section class="section light" id="problem" aria-labelledby="problem-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="problem-h">Goal and contributions</h2>
+        <p class="lead"><strong>Goal.</strong> Maximise the volume utilisation of the main-deck load plan within centre-of-gravity and physical limits.</p>
+      </div>
+      <ol class="cards four">
+        <li class="card hl"><span class="num">01</span><h3>Combined problem</h3><p>Ceiling, CoG and access, decided together.</p></li>
+        <li class="card"><span class="num">02</span><h3>Data and checks</h3><p>An instance generator and an independent plan validator.</p></li>
+        <li class="card"><span class="num">03</span><h3>Baselines</h3><p>Hand-written planners as reference points.</p></li>
+        <li class="card hl"><span class="num">04</span><h3>RL planner</h3><p>A learned planner, tested on held-out instances.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================ Results ============================ -->
+  <section class="section dark" id="results" aria-labelledby="results-h">
+    <div class="wrap results">
+      <div class="col">
+        <h2 id="results-h">Learning planner vs offline planner</h2>
+        <p class="lead">On 50 unseen instances the learning-based planner fills more of the usable volume than the offline baseline and plans nearly twice as fast. Both produce a legal plan every time.</p>
+        <ul class="facts on-dark" aria-label="Key results">
+          <li><b data-count="50" data-suffix=" / 50">50 / 50</b> legal plans</li>
+          <li><b data-count="2" data-prefix="≈ " data-suffix="×">≈ 2×</b> faster to plan</li>
+        </ul>
+        <p class="note">It still defers more urgent cargo than the offline planner, 3.04% against 0.38%.</p>
+      </div>
+      <div class="col">
+        <div class="bubbles" role="img" aria-label="Volume utilisation: learning-based planner 0.736, offline baseline 0.727">
+          <div class="bubble big"><strong data-count="0.736" data-dec="3">0.736</strong><span>Learning-based planner · volume utilisation</span></div>
+          <div class="bubble small"><strong data-count="0.727" data-dec="3">0.727</strong><span>Offline baseline</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Visualiser ============================ -->
+  <section class="section light" id="visualiser" aria-labelledby="vis-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="vis-h">One plan, up close</h2>
+        <p>Walk around the aircraft, open the roof, select a pallet and check the limits.</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot wide" tabindex="0" role="button" aria-label="Open larger view"><img src="assets/img/ui-plan.jpg" alt="Air Cargo Visualizer: Boeing 777F on the apron with the loadsheet and pallet panels" width="1510" height="839" loading="lazy"></figure>
+        <figure class="shot" tabindex="0" role="button" aria-label="Open larger view"><img src="assets/img/ui-cutaway.jpg" alt="Cutaway view of the fuselage with packed boxes" width="1687" height="932" loading="lazy"></figure>
+        <figure class="shot" tabindex="0" role="button" aria-label="Open larger view"><img src="assets/img/ui-roof.jpg" alt="Roof removed to show the boxes inside the hold" width="1680" height="936" loading="lazy"></figure>
+        <figure class="shot" tabindex="0" role="button" aria-label="Open larger view"><img src="assets/img/ui-checks.jpg" alt="Top view of the aircraft with loadsheet, centre of gravity chart and safety checks" width="2400" height="1350" loading="lazy"></figure>
+      </div>
+      <ul class="tiles" aria-label="Example plan">
+        <li class="tile blue"><strong data-count="78.4" data-dec="1" data-suffix="%">78.4%</strong><span>Volume utilisation</span></li>
+        <li class="tile ink"><strong data-count="1286">1,286</strong><span>Boxes packed</span></li>
+        <li class="tile amber"><strong data-count="2681" data-suffix=" cm">2,681 cm</strong><span>Centre of gravity, inside 2,353–2,868 cm</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ Next ============================ -->
+  <section class="section dark" id="next" aria-labelledby="next-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="next-h">What comes next</h2>
+      </div>
+      <ol class="path">
+        <li><span class="pill hl"><b>01</b></span></li>
+        <li><span class="pill hl"><b>02</b></span></li>
+        <li><span class="pill hl"><b>03</b></span></li>
+        <li><span class="pill hl"><b>04</b></span></li>
+      </ol>
+      <div class="frame quad">
+        <article><h3>Scale the learned planner</h3><p>Train it on larger and more varied flights.</p></article>
+        <article><h3>Learn from experts</h3><p>Collect expert edits in the 3D visualiser and learn from them.</p></article>
+        <article><h3>Improve the planner</h3><p>Try new approaches and training procedures.</p></article>
+        <article><h3>Towards operations</h3><p>Multi-stop re-planning with an operator’s certified data.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Team ============================ -->
+  <section class="section light" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="team-h">Team</h2>
+        <p>Department of Industrial Engineering and Operations Research, Indian Institute of Technology Bombay.</p>
+      </div>
+      <ul class="people">
+        <li class="card"><h3>Rahul Kumar Gop</h3><p>Researcher</p><a href="mailto:24m1531@iitb.ac.in">24m1531@iitb.ac.in</a></li>
+        <li class="card"><h3>Kunal Zambare</h3><p>Researcher</p><a href="mailto:kunalzambare972@gmail.com">kunalzambare972@gmail.com</a></li>
+        <li class="card hl"><h3>Balamurugan Palaniappan</h3><p>Supervisor</p><a href="mailto:balamurugan.palaniappan@iitb.ac.in">balamurugan.palaniappan@iitb.ac.in</a></li>
+      </ul>
+      <div class="supporters">
+        <p>Supported by the IIT Bombay FedEx ALFA Centre.</p>
+        <div class="logos">
+          <img src="assets/logos/fedex-alfa.png" alt="IIT Bombay FedEx ALFA" width="420" height="105" loading="lazy">
+          <img src="assets/logos/iitb.png" alt="IIT Bombay" height="64" loading="lazy">
+          <img src="assets/logos/ieor.png" alt="IEOR, IIT Bombay" height="64" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>IEOR · IIT Bombay · Air cargo load planning</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
