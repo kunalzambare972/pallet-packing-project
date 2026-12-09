@@ -52,6 +52,7 @@
   /* ---------- Scroll progress and sticky nav ---------- */
   var bar = $('.progress i');
   var nav = $('.stickynav');
+  var backTop = $('#back-top');
   var hero = $('#top');
   var ticking = false;
   function onScroll() {
@@ -59,9 +60,16 @@
     ticking = true;
     requestAnimationFrame(function () {
       var max = document.documentElement.scrollHeight - innerHeight;
+      var showFloat = hero ? scrollY > hero.offsetHeight * 0.7 : scrollY > 300;
       if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
-      if (nav && hero) nav.classList.toggle('show', scrollY > hero.offsetHeight * 0.7);
+      if (nav) nav.classList.toggle('show', showFloat);
+      if (backTop) backTop.classList.toggle('show', showFloat);
       ticking = false;
+    });
+  }
+  if (backTop) {
+    backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     });
   }
   addEventListener('scroll', onScroll, { passive: true });
