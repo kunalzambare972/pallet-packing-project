@@ -221,6 +221,8 @@
     whenVisible(trio, function () { trio.classList.add('live'); }, function () { trio.classList.remove('live'); });
   }
   $$('.cards .card').forEach(function (c) { replay(c, 5000); });
+  var introArt = $('.intro-art');
+  if (introArt) replay(introArt, 9500);
   var pack = $('.pack');
   if (pack) replay(pack, 13000);
   /* ---------- Demo video: big play button, and a plain note until the file exists ---------- */

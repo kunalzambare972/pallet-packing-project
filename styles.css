@@ -573,3 +573,16 @@ button.pill { width: 100%; font: inherit; font-weight: 400; background: transpar
 /* introduction: the three pills are links into the page */
 .pills a.pill { text-decoration: none; transition: background .3s, color .3s, transform .2s, border-color .3s; }
 .pills a.pill:hover, .pills a.pill:focus-visible { background: linear-gradient(90deg, var(--sky-a), var(--sky-b)); border-color: transparent; transform: translateY(-2px); }
+
+/* introduction: pack two pallets, give each its deck position */
+.intro-art { padding: clamp(14px, 2vw, 26px); }
+.intro-art svg { width: 100%; height: auto; transition: opacity .45s; }
+.intro-art.out svg { opacity: 0; }
+.intro-art * { transform-box: fill-box; }
+.intro-art.go .in-box { animation: cellDrop .45s var(--d) cubic-bezier(.3, 1.3, .5, 1) backwards; }
+.intro-art.go .in-slot { transform-origin: center; animation: boxPop .4s var(--d) cubic-bezier(.2, 1.4, .4, 1) backwards; }
+.intro-art.go .in-fly { animation: flyIn .8s var(--d) cubic-bezier(.4, .1, .2, 1) backwards; }
+@keyframes flyIn { from { translate: var(--fx) var(--fy); opacity: 0; } 15% { opacity: 1; } }
+.intro-art.go .in-ok { animation: fadeIn .5s 6.4s backwards; }
+.in-tick { stroke-dasharray: 1; }
+.intro-art.go .in-tick { animation: tick .5s 6.6s backwards; }
