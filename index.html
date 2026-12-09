@@ -23,7 +23,6 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><i></i></div>
   <nav class="stickynav" aria-label="Page">
-    <a class="brand" href="#top">IEOR · IIT Bombay</a>
     <div class="links">
       <a href="#demo">Demo</a><a href="#intro">Introduction</a><a href="#problem">Goal</a><a href="#results">Results</a><a href="#visualiser">Visualiser</a><a href="#team">Team</a>
     </div>
@@ -33,7 +32,6 @@
   <header class="section light hero" id="top">
     <div class="wrap">
       <div class="topbar enter" style="--d:0ms">
-        <p class="org">IEOR · IIT Bombay</p>
         <nav aria-label="Sections">
           <a href="#demo">Demo</a>
           <a href="#intro">Introduction</a>
@@ -60,7 +58,6 @@
 
       <div class="hero-foot enter" style="--d:440ms">
         <p>Rahul Kumar Gop · Kunal Zambare<br>Supervisor: Balamurugan Palaniappan<br>Supported by the IIT Bombay FedEx ALFA Centre</p>
-        <p class="stage">Air cargo load planning<br>IEOR, IIT Bombay</p>
       </div>
     </div>
   </header>
@@ -142,19 +139,9 @@
     <div class="wrap split">
       <div class="col">
         <h2 id="intro-h">Introduction</h2>
-        <p class="lead">This project builds load plans for air cargo freighters. It is work from IEOR, IIT Bombay, supported by the FedEx ALFA Centre.</p>
-        <p class="lead">For one freighter and one route, a learning-based planner packs hundreds of items onto pallets and gives each pallet its place on the main deck. A 3D visualiser made in Unity then shows the finished plan, box by box.</p>
-        <ul class="pills">
-          <li><a class="pill" href="#results">The learning-based planner</a></li>
-          <li><a class="pill" href="#demo">The 3D visualiser</a></li>
-          <li><a class="pill" href="#why">Why loading is hard</a></li>
-        </ul>
-        <ul class="facts" aria-label="Scale of one planning task">
-          <li><b data-count="5">5</b> freighter types</li>
-          <li><b data-count="6">6</b> pallet types</li>
-          <li><b data-count="830" data-prefix="≈">≈830</b> items per instance</li>
-          <li><b data-count="2" data-prefix="≈">≈2</b> stops</li>
-        </ul>
+        <p class="lead">A freighter carries its cargo on flat pallets of standard size. Cargo is stacked on a pallet, held down with a net and rolled into the aircraft through the cargo door.</p>
+        <p>Before every departure a load planner produces a load plan: which consignments fly and which wait, which pallet each one goes on, where it sits on that pallet, and which deck position each pallet takes. The plan must be safe, with stable stacks under the curved fuselage, no weight limit exceeded and the aircraft balanced. Within those rules it should carry as much cargo as it can, without leaving urgent cargo behind or forcing needless offloads at later stops.</p>
+        <p>We build such plans automatically for the main deck of five freighter types in the FedEx fleet: the Boeing 767-300F, 757-200SF and 777F, the Airbus A300-600RF and the McDonnell Douglas MD-11F, loaded with six common pallet types. The project brings together an instance generator, a simulator and an independent plan checker, hand-written planners as reference points, a reinforcement learning planner, and a 3D visualiser for inspecting and editing a plan.</p>
       </div>
       <div class="col">
         <div class="frame intro-art">
@@ -176,6 +163,17 @@
             <g class="in-ok"><circle cx="432" cy="385" r="11" fill="#2f9e57"/><path class="in-tick" pathLength="1" d="M427 385l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="449" y="390" font-size="17" font-weight="600" fill="#434343">Legal plan</text></g>
           </svg>
         </div>
+        <ul class="pills">
+          <li><a class="pill" href="#results">The learning-based planner</a></li>
+          <li><a class="pill" href="#demo">The 3D visualiser</a></li>
+          <li><a class="pill" href="#why">Why loading is hard</a></li>
+        </ul>
+        <ul class="facts" aria-label="Scale of one planning task">
+          <li><b data-count="5">5</b> freighter types</li>
+          <li><b data-count="6">6</b> pallet types</li>
+          <li><b data-count="830" data-prefix="≈">≈830</b> items per instance</li>
+          <li><b data-count="2" data-prefix="≈">≈2</b> stops</li>
+        </ul>
       </div>
     </div>
   </section>
