@@ -203,6 +203,37 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.45rem); letter-spacing: -0.015em; line-h
 .hero-body { margin: auto 0; padding: clamp(48px, 9vh, 110px) 0 clamp(32px, 6vh, 64px); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(28px, 4vw, 44px); }
 .hero-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; font-size: 1.05rem; }
+.scroll-cue {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--border-col);
+  background: var(--panel-bg); color: var(--ink); font-size: .92rem; font-weight: 600;
+  letter-spacing: .02em; transition: transform .25s, border-color .25s, background .25s, color .25s;
+}
+.scroll-cue:hover { transform: translateY(-2px); background: linear-gradient(90deg, var(--sky-a), var(--sky-b)); border-color: transparent; color: #3a3f45; }
+.scroll-mouse {
+  position: relative; width: 18px; height: 28px; border-radius: 999px;
+  border: 1.8px solid currentColor; flex: none; display: flex; justify-content: center;
+}
+.scroll-mouse i {
+  width: 3px; height: 6px; border-radius: 999px; background: currentColor; margin-top: 5px;
+  animation: wheelDrop 1.7s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+.scroll-chev {
+  width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2;
+  stroke-linecap: round; stroke-linejoin: round; flex: none;
+}
+.scroll-chev path:nth-child(1) { animation: chevFlow 1.7s ease-in-out infinite; }
+.scroll-chev path:nth-child(2) { animation: chevFlow 1.7s ease-in-out .25s infinite; }
+@keyframes wheelDrop {
+  0% { opacity: 0; transform: translateY(0); }
+  25% { opacity: 1; transform: translateY(0); }
+  75% { opacity: 1; transform: translateY(8px); }
+  100% { opacity: 0; transform: translateY(10px); }
+}
+@keyframes chevFlow {
+  0%, 100% { opacity: .35; transform: translateY(-1px); }
+  50% { opacity: 1; transform: translateY(2px); }
+}
 
 /* ---------- Frames: the deck's big outlined rounded panel ---------- */
 .frame {
@@ -614,7 +645,10 @@ button.pill { width: 100%; font: inherit; font-weight: 400; background: transpar
   .alfa img { height: clamp(22px, 3.6vh, 30px); }
   .alfa { padding: 0; gap: 12px; }
   .hero h1 { font-size: clamp(1.4rem, min(7.4vw, 5vh), 2.2rem); }
-  .hero-foot { font-size: .85rem; }
+  .hero-foot { font-size: .85rem; flex-direction: row; align-items: flex-end; gap: 12px; }
+  .scroll-cue { padding: 6px 12px; gap: 7px; font-size: .82rem; flex: none; }
+  .scroll-mouse { width: 15px; height: 24px; }
+  .scroll-mouse i { margin-top: 4px; }
   .hero-actions .btn { padding: 10px 20px; font-size: .95rem; }
 }
 

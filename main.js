@@ -90,7 +90,7 @@
   }
 
   /* ---------- Reveal on scroll ---------- */
-  var revealSel = '.head, .split > .col, .trio article, .cards .card, .people .card, .tiles .tile, .shot, .results > .col, .quad article, .supporters, .path li, .video-frame, .steps li';
+  var revealSel = '.head, .split > .col, .trio article, .cards .card, .people .card, .results > .col, .quad article, .supporters, .path li, .video-frame, .steps li';
   var revealEls = $$(revealSel);
   if ('IntersectionObserver' in window && !reduce) {
     revealEls.forEach(function (el) {
@@ -449,36 +449,5 @@
     var check = function () { if (video.networkState === 3 || video.error) missing(); };
     check();
     addEventListener('load', function () { check(); setTimeout(check, 400); });
-  }
-
-  /* ---------- Gallery lightbox ---------- */
-  var shots = $$('.shot');
-  if (shots.length && typeof HTMLDialogElement === 'function') {
-    var dlg = document.createElement('dialog');
-    dlg.className = 'lightbox';
-    dlg.setAttribute('aria-label', 'Larger view');
-    dlg.innerHTML = '<button class="lb-close" type="button" aria-label="Close">&times;</button>' +
-      '<button class="lb-nav prev" type="button" aria-label="Previous">&#8249;</button>' +
-      '<img alt=""><button class="lb-nav next" type="button" aria-label="Next">&#8250;</button>';
-    document.body.appendChild(dlg);
-    var big = $('img', dlg), cur = 0;
-    var show = function (i) {
-      cur = (i + shots.length) % shots.length;
-      var src = $('img', shots[cur]);
-      big.src = src.currentSrc || src.src; big.alt = src.alt;
-    };
-    var open = function (i) { show(i); if (!dlg.open) dlg.showModal(); };
-    shots.forEach(function (s, i) {
-      s.addEventListener('click', function () { open(i); });
-      s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
-    });
-    $('.lb-close', dlg).addEventListener('click', function () { dlg.close(); });
-    $('.prev', dlg).addEventListener('click', function () { show(cur - 1); });
-    $('.next', dlg).addEventListener('click', function () { show(cur + 1); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') show(cur - 1);
-      if (e.key === 'ArrowRight') show(cur + 1);
-    });
   }
 })();

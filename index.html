@@ -35,7 +35,7 @@
   <div class="progress" aria-hidden="true"><i></i></div>
   <nav class="stickynav" aria-label="Page">
     <div class="links">
-      <a href="#demo">Demo</a><a href="#intro">Introduction</a><a href="#problem">Goal</a><a href="#results">Results</a><a href="#visualiser">Visualiser</a><a href="#team">Team</a>
+      <a href="#demo">Demo</a><a href="#intro">Introduction</a><a href="#problem">Goal</a><a href="#results">Results</a><a href="#team">Team</a>
     </div>
     <button class="theme-btn compact" type="button" data-theme-toggle aria-label="Switch to light theme" title="Toggle theme">
       <span class="t-ico" aria-hidden="true"></span>
@@ -85,6 +85,14 @@
 
       <div class="hero-foot enter" style="--d:440ms">
         <p>Rahul Kumar Gop · Kunal Zambare<br>Supervisor: Balamurugan Palaniappan<br>Supported by the IIT Bombay FedEx ALFA Centre</p>
+        <a class="scroll-cue" href="#demo" aria-label="Scroll down to demo">
+          <span class="scroll-mouse" aria-hidden="true"><i></i></span>
+          <span class="scroll-txt">Scroll</span>
+          <svg class="scroll-chev" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 9l5 5 5-5"/>
+            <path d="M7 14l5 5 5-5"/>
+          </svg>
+        </a>
       </div>
     </div>
   </header>
@@ -324,29 +332,8 @@
     </div>
   </section>
 
-  <!-- ============================ Visualiser ============================ -->
-  <section class="section light" id="visualiser" aria-labelledby="vis-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="vis-h">One plan, up close</h2>
-        <p>Walk around the aircraft, open the roof, select a pallet and check the limits.</p>
-      </div>
-      <div class="gallery">
-        <figure class="shot wide" tabindex="0" role="button" aria-label="Open larger view"><img src="assets/img/ui-plan.jpg" alt="Air Cargo Visualizer: Boeing 777F on the apron with the loadsheet and pallet panels" width="1510" height="839" loading="lazy"></figure>
-        <figure class="shot" tabindex="0" role="button" aria-label="Open larger view"><img src="assets/img/ui-cutaway.jpg" alt="Cutaway view of the fuselage with packed boxes" width="1687" height="932" loading="lazy"></figure>
-        <figure class="shot" tabindex="0" role="button" aria-label="Open larger view"><img src="assets/img/ui-roof.jpg" alt="Roof removed to show the boxes inside the hold" width="1680" height="936" loading="lazy"></figure>
-        <figure class="shot" tabindex="0" role="button" aria-label="Open larger view"><img src="assets/img/ui-checks.jpg" alt="Top view of the aircraft with loadsheet, centre of gravity chart and safety checks" width="2400" height="1350" loading="lazy"></figure>
-      </div>
-      <ul class="tiles" aria-label="Example plan">
-        <li class="tile blue"><strong data-count="78.4" data-dec="1" data-suffix="%">78.4%</strong><span>Volume utilisation</span></li>
-        <li class="tile ink"><strong data-count="1286">1,286</strong><span>Boxes packed</span></li>
-        <li class="tile amber"><strong data-count="2681" data-suffix=" cm">2,681 cm</strong><span>Centre of gravity, inside 2,353–2,868 cm</span></li>
-      </ul>
-    </div>
-  </section>
-
   <!-- ============================ Next ============================ -->
-  <section class="section dark" id="next" aria-labelledby="next-h">
+  <section class="section light" id="next" aria-labelledby="next-h">
     <div class="wrap">
       <div class="head">
         <h2 id="next-h">What comes next</h2>
@@ -367,7 +354,7 @@
   </section>
 
   <!-- ============================ Team ============================ -->
-  <section class="section light" id="team" aria-labelledby="team-h">
+  <section class="section dark" id="team" aria-labelledby="team-h">
     <div class="wrap">
       <div class="head">
         <h2 id="team-h">Team</h2>
