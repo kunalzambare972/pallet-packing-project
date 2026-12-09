@@ -9,9 +9,14 @@
     var root = document.documentElement;
     var meta = $('meta[name="theme-color"]');
     var btns = $$('[data-theme-toggle]');
+    var themeLogos = $$('img[data-light][data-dark]');
     function apply(theme) {
       root.setAttribute('data-theme', theme);
       if (meta) meta.setAttribute('content', theme === 'dark' ? '#2c3138' : '#d0d8de');
+      themeLogos.forEach(function (img) {
+        var nextSrc = img.getAttribute('data-' + theme);
+        if (nextSrc && img.getAttribute('src') !== nextSrc) img.setAttribute('src', nextSrc);
+      });
       var next = theme === 'dark' ? 'Light' : 'Dark';
       btns.forEach(function (b) {
         var lbl = $('.t-lbl', b);

@@ -69,7 +69,7 @@
   --svg-stroke: #f4f4f4;
   --svg-muted: #dfe4e8;
   --svg-soft-fill: rgba(244, 244, 244, .45);
-  --logo-shadow: drop-shadow(0 0 1.5px rgba(255, 255, 255, .95)) drop-shadow(0 0 6px rgba(255, 255, 255, .75)) drop-shadow(0 6px 14px rgba(0, 0, 0, .55));
+  --logo-shadow: drop-shadow(0 6px 14px rgba(0, 0, 0, .48));
 
   --blob-1: radial-gradient(circle at 40% 40%, rgba(111, 147, 189, .58) 0%, rgba(111, 147, 189, 0) 68%);
   --blob-2: radial-gradient(circle at 50% 50%, rgba(140, 185, 255, .36) 0%, rgba(140, 185, 255, 0) 68%);
@@ -292,6 +292,9 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.45rem); letter-spacing: -0.015em; line-h
 
 /* ---------- Team ---------- */
 .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 28px); }
+.people .card { justify-items: center; text-align: center; gap: 10px; }
+.people .avatar { width: 108px; height: 108px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--border-col); box-shadow: 0 10px 22px rgba(0, 0, 0, .18); margin-bottom: 6px; }
+.people .card.hl .avatar { border-color: rgba(255, 255, 255, .9); }
 .people .card a { font-size: 1rem; overflow-wrap: anywhere; text-underline-offset: 3px; }
 .people .card p { color: var(--ink-soft); font-size: 1rem; }
 .people .card.hl p { color: #434343; }
