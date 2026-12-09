@@ -92,14 +92,6 @@
   }
 
   /* ---------- Bubbles: grow in when seen ---------- */
-  var bubbles = $('.bubbles');
-  if (bubbles && 'IntersectionObserver' in window) {
-    var bObs = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { bubbles.classList.add('in'); bObs.disconnect(); } });
-    }, { threshold: 0.3 });
-    bObs.observe(bubbles);
-  }
-
   /* ---------- Pointer parallax on the soft colour blobs ---------- */
   if (!reduce) {
     $$('.section').forEach(function (s) {
@@ -121,7 +113,7 @@
   });
 
   /* ---------- A row of pills that cycles while in view and answers clicks ---------- */
-  function cycler(list, interval, marks) {
+  function cycler(list, interval, marks, onSet) {
     if (!list) return;
     var items = $$('li', list);
     var pills = items.map(function (li) { return $('.pill', li); });
@@ -130,6 +122,7 @@
       idx = i;
       pills.forEach(function (p, k) { p.classList.toggle('on', k === i); });
       if (marks) items.forEach(function (li, k) { li.classList.toggle('done', k < i); });
+      if (onSet) onSet(i);
     }
     function tick() {
       if (Date.now() < pausedUntil) return;
@@ -147,7 +140,10 @@
     }
     set(0);
   }
-  cycler($('.steps'), 2200, true);
+  var scenes = $$('.scene');
+  cycler($('.steps'), 6000, true, function (i) {
+    scenes.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+  });
   cycler($('.pills'), 2800, false);
 
   /* ---------- What comes next: hovering a column lifts its pill ---------- */
@@ -160,14 +156,42 @@
     a.addEventListener('focus', on); a.addEventListener('blur', off);
   });
 
-  /* ---------- Why section: tap or focus runs the animation on touch screens too ---------- */
-  $$('.trio article').forEach(function (a) {
-    a.setAttribute('tabindex', '0');
-    a.addEventListener('click', function () {
-      a.classList.add('run');
-      setTimeout(function () { a.classList.remove('run'); }, 3200);
-    });
-  });
+
+  /* ---------- Looping 2D animations, running only while on screen ---------- */
+  function whenVisible(el, enter, leave) {
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) enter(); else leave(); });
+    }, { threshold: 0.25 }).observe(el);
+  }
+  function replay(el, period) {
+    if (reduce) return;
+    var timer = null;
+    function run() { el.classList.remove('go', 'out'); void el.offsetWidth; el.classList.add('go'); }
+    whenVisible(el, function () {
+      if (timer) return;
+      run();
+      timer = setInterval(function () { el.classList.add('out'); setTimeout(run, 450); }, period);
+    }, function () { clearInterval(timer); timer = null; });
+  }
+  var trio = $('.trio');
+  if (trio && !reduce) {
+    whenVisible(trio, function () { trio.classList.add('live'); }, function () { trio.classList.remove('live'); });
+  }
+  $$('.cards .card').forEach(function (c) { replay(c, 5000); });
+  var pack = $('.pack');
+  if (pack) replay(pack, 13000);
+  var stageEl = $('.step-stage');
+  if (stageEl && !reduce) {
+    // restart the first scene when the stage first scrolls into view
+    var started = false;
+    whenVisible(stageEl, function () {
+      if (started) return;
+      started = true;
+      var s = $('.scene.on', stageEl);
+      if (s) { s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); }
+    }, function () {});
+  }
 
   /* ---------- Demo video: big play button, and a plain note until the file exists ---------- */
   var video = $('#demo-video'), note = $('#video-note'), play = $('#play');
