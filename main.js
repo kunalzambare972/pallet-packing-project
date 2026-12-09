@@ -140,11 +140,54 @@
     }
     set(0);
   }
-  var scenes = $$('.scene');
-  cycler($('.steps'), 6000, true, function (i) {
-    scenes.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-  });
   cycler($('.pills'), 2800, false);
+
+  /* ---------- Visualiser steps: a carousel with time to read each one ---------- */
+  (function () {
+    var list = $('.steps'), stage = $('.step-stage'), toggle = $('#steps-toggle');
+    if (!list || !stage) return;
+    var DWELL = 7500; // each scene animates for about 4.5 s, then holds so the text can be read
+    var items = $$('li', list), pills = items.map(function (li) { return $('.pill', li); });
+    var scenes = $$('.scene', stage);
+    var idx = 0, timer = null, left = DWELL, since = 0, started = false;
+    var stopped = reduce, inView = [];
+    list.style.setProperty('--dwell', DWELL + 'ms');
+    function update() {
+      var run = !stopped && inView.length > 0;
+      list.classList.toggle('paused', !run);
+      if (run && !timer) {
+        since = Date.now();
+        timer = setTimeout(function () { show(idx + 1); }, left);
+      } else if (!run && timer) {
+        clearTimeout(timer); timer = null;
+        left = Math.max(0, left - (Date.now() - since));
+      }
+      if (toggle) toggle.textContent = stopped ? 'Play' : 'Pause';
+    }
+    function show(i) {
+      idx = (i + pills.length) % pills.length;
+      pills.forEach(function (p, k) { p.classList.remove('on'); scenes[k].classList.remove('on'); });
+      void list.offsetWidth; // restart the progress bar and the scene
+      pills[idx].classList.add('on'); scenes[idx].classList.add('on');
+      items.forEach(function (li, k) { li.classList.toggle('done', k < idx); });
+      clearTimeout(timer); timer = null; left = DWELL;
+      update();
+    }
+    pills.forEach(function (p, k) { p.addEventListener('click', function () { show(k); }); });
+    if (toggle) toggle.addEventListener('click', function () { stopped = !stopped; update(); });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var at = inView.indexOf(e.target);
+          if (e.isIntersecting && at < 0) inView.push(e.target);
+          if (!e.isIntersecting && at >= 0) inView.splice(at, 1);
+        });
+        if (!started && inView.length) { started = true; show(0); } else { update(); }
+      }, { threshold: 0.25 });
+      io.observe(list); io.observe(stage);
+    }
+    show(0);
+  })();
 
   /* ---------- What comes next: hovering a column lifts its pill ---------- */
   var pathLis = $$('.path li');
@@ -181,18 +224,6 @@
   $$('.cards .card').forEach(function (c) { replay(c, 5000); });
   var pack = $('.pack');
   if (pack) replay(pack, 13000);
-  var stageEl = $('.step-stage');
-  if (stageEl && !reduce) {
-    // restart the first scene when the stage first scrolls into view
-    var started = false;
-    whenVisible(stageEl, function () {
-      if (started) return;
-      started = true;
-      var s = $('.scene.on', stageEl);
-      if (s) { s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); }
-    }, function () {});
-  }
-
   /* ---------- Demo video: big play button, and a plain note until the file exists ---------- */
   var video = $('#demo-video'), note = $('#video-note'), play = $('#play');
   if (video) {
