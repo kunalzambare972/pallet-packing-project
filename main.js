@@ -341,33 +341,110 @@
   if (introArt) replay(introArt, 9500);
   var pack = $('.pack');
   if (pack) replay(pack, 13000);
-  /* ---------- Demo video: big play button, protected from right-click / download ---------- */
+  /* ---------- Demo video: custom themed media player, protected from right-click / download ---------- */
   var video = $('#demo-video'), note = $('#video-note'), play = $('#play');
-  var videoFrame = $('.video-frame');
+  var videoBox = $('#video-box'), videoFrame = $('.video-frame'), playerBar = $('#player-bar');
+  var vpPlay = $('#vp-play'), vpSeek = $('#vp-seek'), vpTime = $('#vp-time'), vpMute = $('#vp-mute'), vpVol = $('#vp-vol'), vpFs = $('#vp-fs');
   if (video) {
+    video.controls = false;
     video.setAttribute('controlsList', 'nodownload noplaybackrate');
     video.disablePictureInPicture = true;
     video.disableRemotePlayback = true;
-    [video, videoFrame, $('.video-box')].forEach(function (el) {
+    [video, videoFrame, videoBox].forEach(function (el) {
       if (!el) return;
       el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
       el.addEventListener('dragstart', function (e) { e.preventDefault(); });
     });
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      var s = Math.floor(sec), m = Math.floor(s / 60), r = s % 60;
+      return m + ':' + (r < 10 ? '0' : '') + r;
+    }
+    var seeking = false, idleTimer = null;
+    function bumpIdle() {
+      if (!videoBox) return;
+      videoBox.classList.remove('is-idle');
+      clearTimeout(idleTimer);
+      if (!video.paused && !video.ended) {
+        idleTimer = setTimeout(function () { videoBox.classList.add('is-idle'); }, 2400);
+      }
+    }
+    function syncTime() {
+      var dur = video.duration || 0, cur = video.currentTime || 0;
+      if (vpTime) vpTime.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
+      if (vpSeek && !seeking) {
+        var pct = dur > 0 ? (cur / dur) * 100 : 0;
+        vpSeek.value = Math.round(pct * 10);
+        vpSeek.style.setProperty('--val', pct.toFixed(2) + '%');
+      }
+    }
+    function syncPlayState() {
+      var playing = !video.paused && !video.ended;
+      if (videoBox) videoBox.classList.toggle('is-playing', playing);
+      if (play) play.classList.toggle('gone', playing);
+      if (vpPlay) vpPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      bumpIdle();
+    }
+    function syncVol() {
+      var muted = video.muted || video.volume === 0;
+      if (videoBox) videoBox.classList.toggle('is-muted', muted);
+      if (vpMute) vpMute.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+      var pct = muted ? 0 : Math.round(video.volume * 100);
+      if (vpVol) { vpVol.value = pct; vpVol.style.setProperty('--val', pct + '%'); }
+    }
+    function togglePlay() {
+      if (video.paused || video.ended) video.play(); else video.pause();
+    }
+
     var source = $('source', video);
-    var missing = function () { if (note) note.hidden = false; if (play) play.hidden = true; };
-    var present = function () { if (note) note.hidden = true; if (play) play.hidden = false; };
+    var missing = function () { if (note) note.hidden = false; if (play) play.hidden = true; if (playerBar) playerBar.hidden = true; };
+    var present = function () { if (note) note.hidden = true; if (play) play.hidden = false; if (playerBar) playerBar.hidden = false; syncTime(); syncVol(); };
     if (source) source.addEventListener('error', missing);
     video.addEventListener('error', missing);
     video.addEventListener('loadedmetadata', present);
-    video.addEventListener('play', function () {
-      if (play) play.classList.add('gone');
-      video.controls = true;
-      video.setAttribute('controlsList', 'nodownload noplaybackrate');
-    });
-    video.addEventListener('pause', function () { if (play && !video.ended) play.classList.remove('gone'); });
-    video.addEventListener('ended', function () { if (play) play.classList.remove('gone'); });
+    video.addEventListener('timeupdate', syncTime);
+    video.addEventListener('play', syncPlayState);
+    video.addEventListener('pause', syncPlayState);
+    video.addEventListener('ended', syncPlayState);
+    video.addEventListener('volumechange', syncVol);
+    video.addEventListener('click', togglePlay);
     if (play) play.addEventListener('click', function () { video.play(); });
-    video.controls = false;
+    if (vpPlay) vpPlay.addEventListener('click', togglePlay);
+    if (vpMute) vpMute.addEventListener('click', function () {
+      video.muted = !video.muted;
+      if (!video.muted && video.volume === 0) video.volume = 0.75;
+    });
+    if (vpVol) vpVol.addEventListener('input', function () {
+      var v = parseInt(vpVol.value, 10) / 100;
+      video.volume = v;
+      video.muted = v === 0;
+    });
+    if (vpSeek) {
+      vpSeek.addEventListener('input', function () {
+        seeking = true;
+        var pct = parseInt(vpSeek.value, 10) / 10;
+        vpSeek.style.setProperty('--val', pct.toFixed(2) + '%');
+        if (video.duration) {
+          var target = (pct / 100) * video.duration;
+          video.currentTime = target;
+          if (vpTime) vpTime.textContent = fmtTime(target) + ' / ' + fmtTime(video.duration);
+        }
+      });
+      vpSeek.addEventListener('change', function () { seeking = false; });
+    }
+    if (vpFs && videoBox) {
+      vpFs.addEventListener('click', function () {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (videoBox.requestFullscreen) videoBox.requestFullscreen();
+      });
+    }
+    if (videoBox) {
+      videoBox.addEventListener('pointermove', bumpIdle);
+      videoBox.addEventListener('keydown', bumpIdle);
+    }
+    syncTime();
+    syncVol();
     /* the source may have failed before this script ran */
     var check = function () { if (video.networkState === 3 || video.error) missing(); };
     check();

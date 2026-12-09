@@ -100,12 +100,28 @@
       </div>
 
       <div class="frame video-frame">
-        <div class="video-box">
+        <div class="video-box" id="video-box">
           <!-- Demo video: put the file at assets/demo.mp4 (H.264). The poster shows until it plays. -->
-          <video id="demo-video" controls controlsList="nodownload noplaybackrate" disablePictureInPicture disableRemotePlayback preload="metadata" playsinline poster="assets/img/ui-cutaway.jpg">
+          <video id="demo-video" controlsList="nodownload noplaybackrate" disablePictureInPicture disableRemotePlayback preload="metadata" playsinline poster="assets/img/ui-cutaway.jpg">
             <source src="assets/demo.mp4" type="video/mp4">
           </video>
           <button class="play" id="play" type="button" aria-label="Play the demo video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          <div class="player-bar" id="player-bar" role="group" aria-label="Video player controls">
+            <button class="vp-btn" id="vp-play" type="button" aria-label="Play">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+            <input class="vp-range vp-seek" id="vp-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek video">
+            <span class="vp-time" id="vp-time">0:00 / 0:00</span>
+            <button class="vp-btn" id="vp-mute" type="button" aria-label="Mute">
+              <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a3.5 3.5 0 0 0-2-3.16v6.32A3.5 3.5 0 0 0 15.5 12zm-2-7.95v2.06a6 6 0 0 1 0 11.78v2.06a8 8 0 0 0 0-15.9z"/></svg>
+              <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm13.4 3 2.3-2.3-1.4-1.4L16 10.6l-2.3-2.3-1.4 1.4 2.3 2.3-2.3 2.3 1.4 1.4 2.3-2.3 2.3 2.3 1.4-1.4L17.4 12z"/></svg>
+            </button>
+            <input class="vp-range vp-vol" id="vp-vol" type="range" min="0" max="100" value="100" step="1" aria-label="Volume">
+            <button class="vp-btn" id="vp-fs" type="button" aria-label="Fullscreen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4zm16 0V4h-5v2h3v3h2zM4 15v5h5v-2H6v-3H4zm16 0v5h-5v-2h3v-3h2z"/></svg>
+            </button>
+          </div>
           <div class="video-note" id="video-note" hidden>
             <p>The demo video will play here.</p>
           </div>
