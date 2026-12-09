@@ -17,7 +17,20 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sauce-one@5/600.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sauce-one@5/900.css">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    document.documentElement.classList.add("js");
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +39,10 @@
     <div class="links">
       <a href="#demo">Demo</a><a href="#intro">Introduction</a><a href="#problem">Goal</a><a href="#results">Results</a><a href="#visualiser">Visualiser</a><a href="#team">Team</a>
     </div>
+    <button class="theme-btn compact" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Toggle theme">
+      <span class="t-ico" aria-hidden="true"></span>
+      <span class="t-lbl">Dark</span>
+    </button>
   </nav>
 
   <!-- ============================ Hero ============================ -->
@@ -38,6 +55,10 @@
           <a href="#problem">Goal</a>
           <a href="#results">Results</a>
           <a href="#team">Team</a>
+          <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Toggle theme">
+            <span class="t-ico" aria-hidden="true"></span>
+            <span class="t-lbl">Dark</span>
+          </button>
         </nav>
         <div class="alfa" aria-label="Partners">
           <img src="assets/logos/versatai.png" alt="Versat AI" height="44">
@@ -75,7 +96,7 @@
       <div class="frame video-frame">
         <div class="video-box">
           <!-- Demo video: put the file at assets/demo.mp4 (H.264). The poster shows until it plays. -->
-          <video id="demo-video" controls preload="metadata" playsinline poster="assets/img/ui-cutaway.jpg">
+          <video id="demo-video" controls controlsList="nodownload noplaybackrate" disablePictureInPicture disableRemotePlayback preload="metadata" playsinline poster="assets/img/ui-cutaway.jpg">
             <source src="assets/demo.mp4" type="video/mp4">
           </video>
           <button class="play" id="play" type="button" aria-label="Play the demo video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>

@@ -4,6 +4,34 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ---------- Dark / Light theme toggle ---------- */
+  (function () {
+    var root = document.documentElement;
+    var meta = $('meta[name="theme-color"]');
+    var btns = $$('[data-theme-toggle]');
+    function apply(theme) {
+      root.setAttribute('data-theme', theme);
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#2c3138' : '#d0d8de');
+      var next = theme === 'dark' ? 'Light' : 'Dark';
+      btns.forEach(function (b) {
+        var lbl = $('.t-lbl', b);
+        if (lbl) lbl.textContent = next;
+        b.setAttribute('aria-label', 'Switch to ' + next.toLowerCase() + ' theme');
+        b.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      });
+    }
+    var initial = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    apply(initial);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var cur = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        apply(next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    });
+  })();
+
   /* ---------- Hero title: words rise in one by one ---------- */
   var h1 = $('.hero h1');
   if (h1 && !reduce) {
@@ -91,17 +119,92 @@
     $$('[data-count]').forEach(function (el) { cObs.observe(el); });
   }
 
-  /* ---------- Bubbles: grow in when seen ---------- */
-  /* ---------- Pointer parallax on the soft colour blobs ---------- */
-  if (!reduce) {
-    $$('.section').forEach(function (s) {
-      s.addEventListener('pointermove', function (ev) {
-        var r = s.getBoundingClientRect();
-        s.style.setProperty('--px', ((ev.clientX - r.left) / r.width - 0.5).toFixed(3));
-        s.style.setProperty('--py', ((ev.clientY - r.top) / r.height - 0.5).toFixed(3));
-      });
+  /* ---------- Pointer parallax + always-moving slow random gradient background ---------- */
+  (function () {
+    var sections = $$('.section');
+    sections.forEach(function (s) {
+      if (!$('.bg-orb', s)) {
+        var orb = document.createElement('span');
+        orb.className = 'bg-orb';
+        orb.setAttribute('aria-hidden', 'true');
+        s.insertBefore(orb, s.firstChild);
+      }
+      if (!reduce) {
+        s.addEventListener('pointermove', function (ev) {
+          var r = s.getBoundingClientRect();
+          s.style.setProperty('--px', ((ev.clientX - r.left) / r.width - 0.5).toFixed(3));
+          s.style.setProperty('--py', ((ev.clientY - r.top) / r.height - 0.5).toFixed(3));
+        });
+      }
     });
-  }
+    if (reduce || !sections.length) return;
+
+    function rand(min, max) { return min + Math.random() * (max - min); }
+    function makeOrb(rx, ry) {
+      return {
+        x: rand(-rx, rx), y: rand(-ry, ry), s: rand(0.94, 1.12),
+        vx: 0, vy: 0, vs: 0,
+        tx: rand(-rx, rx), ty: rand(-ry, ry), ts: rand(0.92, 1.16),
+        ttl: rand(4, 10), rx: rx, ry: ry
+      };
+    }
+    var state = sections.map(function (s) {
+      return {
+        el: s,
+        visible: true,
+        orbs: [makeOrb(15, 13), makeOrb(15, 13), makeOrb(18, 15)]
+      };
+    });
+
+    if ('IntersectionObserver' in window) {
+      var bgObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          for (var i = 0; i < state.length; i++) {
+            if (state[i].el === e.target) { state[i].visible = e.isIntersecting; break; }
+          }
+        });
+      }, { rootMargin: '120px 0px' });
+      sections.forEach(function (s) { bgObs.observe(s); });
+    }
+
+    var last = performance.now();
+    function tick(now) {
+      var dt = Math.min(0.06, Math.max(0.001, (now - last) / 1000));
+      last = now;
+      if (!document.hidden) {
+        for (var i = 0; i < state.length; i++) {
+          var st = state[i];
+          if (!st.visible) continue;
+          for (var k = 0; k < 3; k++) {
+            var o = st.orbs[k];
+            o.ttl -= dt;
+            var dx = o.tx - o.x, dy = o.ty - o.y;
+            if (o.ttl <= 0 || (dx * dx + dy * dy) < 4) {
+              o.tx = rand(-o.rx, o.rx);
+              o.ty = rand(-o.ry, o.ry);
+              o.ts = rand(0.92, 1.16);
+              o.ttl = rand(6, 13);
+            }
+            var dvx = (o.tx - o.x) * 0.22;
+            var dvy = (o.ty - o.y) * 0.22;
+            var dvs = (o.ts - o.s) * 0.25;
+            o.vx += (dvx - o.vx) * Math.min(1, dt * 0.9);
+            o.vy += (dvy - o.vy) * Math.min(1, dt * 0.9);
+            o.vs += (dvs - o.vs) * Math.min(1, dt * 0.9);
+            o.x += o.vx * dt;
+            o.y += o.vy * dt;
+            o.s += o.vs * dt;
+            var idx = k + 1;
+            st.el.style.setProperty('--g' + idx + 'x', o.x.toFixed(2) + 'vw');
+            st.el.style.setProperty('--g' + idx + 'y', o.y.toFixed(2) + 'vh');
+            st.el.style.setProperty('--g' + idx + 's', o.s.toFixed(3));
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
 
   /* ---------- Cards: light follows the pointer ---------- */
   $$('.card').forEach(function (c) {
@@ -225,16 +328,29 @@
   if (introArt) replay(introArt, 9500);
   var pack = $('.pack');
   if (pack) replay(pack, 13000);
-  /* ---------- Demo video: big play button, and a plain note until the file exists ---------- */
+  /* ---------- Demo video: big play button, protected from right-click / download ---------- */
   var video = $('#demo-video'), note = $('#video-note'), play = $('#play');
+  var videoFrame = $('.video-frame');
   if (video) {
+    video.setAttribute('controlsList', 'nodownload noplaybackrate');
+    video.disablePictureInPicture = true;
+    video.disableRemotePlayback = true;
+    [video, videoFrame, $('.video-box')].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    });
     var source = $('source', video);
     var missing = function () { if (note) note.hidden = false; if (play) play.hidden = true; };
     var present = function () { if (note) note.hidden = true; if (play) play.hidden = false; };
     if (source) source.addEventListener('error', missing);
     video.addEventListener('error', missing);
     video.addEventListener('loadedmetadata', present);
-    video.addEventListener('play', function () { if (play) play.classList.add('gone'); video.controls = true; });
+    video.addEventListener('play', function () {
+      if (play) play.classList.add('gone');
+      video.controls = true;
+      video.setAttribute('controlsList', 'nodownload noplaybackrate');
+    });
     video.addEventListener('pause', function () { if (play && !video.ended) play.classList.remove('gone'); });
     video.addEventListener('ended', function () { if (play) play.classList.remove('gone'); });
     if (play) play.addEventListener('click', function () { video.play(); });
